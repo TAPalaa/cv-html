@@ -1,0 +1,1181 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المبرمج علاء - Alaa Programmer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #4fd1c5;
+            --dark-bg: #1A202C;
+            --light-text: #f7fafc;
+            --gray-text: #a0aec0;
+            --card-border: #4a5568;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        /* Utility Classes */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-column {
+            flex-direction: column;
+        }
+
+        .flex-row {
+            flex-direction: row;
+        }
+
+        .align-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .justify-evenly {
+            justify-content: space-evenly;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .h-full {
+            height: 100%;
+        }
+
+        .gap-4 {
+            gap: 1rem;
+        }
+
+        .gap-6 {
+            gap: 1.5rem;
+        }
+
+        .gap-8 {
+            gap: 2rem;
+        }
+
+        .p-4 {
+            padding: 1rem;
+        }
+
+        .p-6 {
+            padding: 1.5rem;
+        }
+
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .py-8 {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .py-12 {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .py-20 {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .m-0 {
+            margin: 0;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .rounded-full {
+            border-radius: 9999px;
+        }
+
+        .rounded-xl {
+            border-radius: 0.75rem;
+        }
+
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+
+        /* Navigation Styles */
+        nav {
+            background-color: var(--dark-bg);
+            padding: 1rem;
+            height: 80px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            height: 50px;
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            color: #d1d5db;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-button {
+            background-color: #4a5568;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .nav-button:hover {
+            background-color: var(--primary-color);
+        }
+
+        .lang-toggle {
+            background: none;
+            border: none;
+            color: #d1d5db;
+            cursor: pointer;
+            border-radius: 9999px;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .lang-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        /* Header Section */
+        .header {
+            background-color: var(--dark-bg);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .header-title {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .social-button {
+            background-color: #4a5568;
+            border: none;
+            border-radius: 9999px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .social-button:hover {
+            background-color: var(--primary-color);
+        }
+
+        .social-icon {
+            color: #181e2a;
+            font-size: 1.5rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--dark-bg);
+            padding: 5rem 1.5rem;
+        }
+
+        .about-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background: white;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            display: none;
+        }
+
+        .about-content {
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .about-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            color: #d1d5db;
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: var(--dark-bg);
+            padding: 5rem 1rem;
+        }
+
+        .skills-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background-color: transparent;
+            border: 2px solid white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            max-width: 350px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-card-header {
+            background-color: var(--primary-color);
+            padding: 1.25rem;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            border-radius: 0.75rem 0.75rem 0 0;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .skill-card-text {
+            color: white;
+            flex-grow: 1;
+        }
+
+        /* Experience Section */
+        .experience {
+            background-color: var(--dark-bg);
+            padding: 5rem 1rem;
+        }
+
+        .experience-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .experience-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .experience-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 140px;
+            width: 100%;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .experience-icon {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .experience-text {
+            flex: 1;
+            margin: 0 1rem;
+            color: #a4b2c4;
+            font-size: 1.25rem;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0% 90%, #4a5568 90% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-circle::before {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background-color: var(--dark-bg);
+            border-radius: 50%;
+        }
+
+        .progress-value {
+            position: relative;
+            color: #a4b2c4;
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        .projects {
+            background-color: var(--dark-bg);
+            padding: 5rem 1rem;
+        }
+
+        .projects-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .projects-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: transparent;
+            border: 2px solid white;
+            border-radius: 0.75rem;
+            max-width: 350px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card-body {
+            padding: 1.5rem;
+        }
+
+        .project-card-header {
+            background-color: var(--primary-color);
+            padding: 1.25rem;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            border-radius: 0.75rem 0.75rem 0 0;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .project-card-text {
+            color: white;
+        }
+
+        .project-card-footer {
+            padding: 1rem 1.5rem;
+            padding-top: 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .button-solid {
+            background-color: #3182ce;
+            color: white;
+        }
+
+        .button-solid:hover {
+            background-color: #2c5aa0;
+        }
+
+        .button-ghost {
+            background-color: transparent;
+            color: #3182ce;
+            border: 1px solid #3182ce;
+        }
+
+        .button-ghost:hover {
+            background-color: rgba(49, 130, 206, 0.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--dark-bg);
+            padding: 3rem 1rem;
+        }
+
+        .contact-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: #bcd9d3;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            border: 1px solid #4a5568;
+            background-color: #2d3748;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            background-color: var(--primary-color);
+            color: #1a202c;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            background-color: #38b2ac;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2d3748;
+            padding: 2rem 1rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .logo {
+                display: block;
+            }
+            
+            .header {
+                height: 520px;
+            }
+            
+            .header-title {
+                font-size: 4rem;
+            }
+            
+            .social-button {
+                width: 85px;
+                height: 85px;
+            }
+            
+            .social-icon {
+                font-size: 2.5rem;
+            }
+            
+            .about-container {
+                flex-direction: row;
+                justify-content: space-evenly;
+            }
+            
+            .about-image {
+                display: flex;
+            }
+            
+            .about-content {
+                text-align: left;
+            }
+            
+            .about-title {
+                justify-content: flex-start;
+            }
+            
+            .skills-container {
+                flex-direction: row;
+                justify-content: space-evenly;
+            }
+            
+            .experience-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .experience-item {
+                width: 22%;
+                height: 200px;
+            }
+            
+            .progress-circle {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .progress-circle::before {
+                width: 85px;
+                height: 85px;
+            }
+            
+            .projects-container {
+                flex-direction: row;
+                justify-content: space-evenly;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .header-title {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <img src="logo.png" alt="logo" class="logo">
+            <div class="nav-links">
+                <a href="#about" class="nav-link">
+                    <i class="fas fa-at"></i>
+                    <span class="nav-text" >من أنا</span>
+                </a>
+                <a href="#experience" class="nav-link">
+                    <i class="fas fa-laptop-code"></i>
+                    <span class="nav-text" >الخبرة</span>
+                </a>
+                <a href="#skills" class="nav-link">
+                    <i class="fas fa-code"></i>
+                    <span class="nav-text" >المهارات</span>
+                </a>
+                <a href="#projects" class="nav-link">
+                    <i class="far fa-file-code"></i>
+                    <span class="nav-text" >المشاريع</span>
+                </a>
+                <a href="#contact" class="nav-button">
+                    <i class="fas fa-share"></i>
+                    <span class="nav-text" >تواصل معنا</span>
+                </a>
+                <button class="lang-toggle" id="langToggle">
+                    <span class="lang-text" data-key="lang">ع</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="header">
+        <h1 class="header-title" data-key="header.title">المبرمج علاء</h1>
+        <div class="social-buttons">
+            <button class="social-button">
+                <i class="fab fa-whatsapp social-icon"></i>
+            </button>
+            <button class="social-button">
+                <i class="fas fa-phone-alt social-icon"></i>
+            </button>
+            <button class="social-button">
+                <i class="fab fa-youtube social-icon"></i>
+            </button>
+            <button class="social-button">
+                <i class="fab fa-instagram social-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="src/components/Untitled.png" alt="Alaa Programmer" class="about-img">
+            </div>
+            <div class="about-content">
+                <h2 class="about-title">
+                    <i class="fas fa-at"></i>
+                    <span data-key="about.title">من أنا</span>
+                </h2>
+                <p class="about-text" data-key="about.description">
+                    اسمي علاء بركات، أبلغ من العمر 15 عاماً، وأنا متخصص في مجال تصميم وبرمجة المواقع الإلكترونية منذ أكثر من عامين. خلال هذه الفترة، قمت بتطوير وتنفيذ عدة مواقع إلكترونية متكاملة، بما في ذلك موقع AMB الذي يخدم الأغراض التعليمية ويمنح شهادات أساسية، وكذلك موقع Alberuty المتخصص في بيع الكتب وإدارة المكتبات الإلكترونية. بالإضافة إلى خبرتي في مجال البرمجة، أمتلك خبرة لا تقل عن عام كامل في مجال صناعة وتحرير الفيديوهات، حيث قمت بتنفيذ العديد من المشاريع في هذا المجال وأطور مهاراتي باستمرار في الجانب التقني والإبداعي.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2 class="skills-title">
+            <i class="fas fa-code"></i>
+            <span data-key="skills.title">الميزات</span>
+        </h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <div class="skill-card-header" data-key="skills.speed">السرعة في العمل</div>
+                <p class="skill-card-text" data-key="skills.speedDesc">
+                    خلال أسبوعين إلى ثلاثة أسابيع سنكمل الموقع المطلوب، وفي يوم أو يومين سنكمل الفيديو المطلوب. نحن نلتزم بجدول زمني محدد ودقيق لإنجاز المهام مع الحفاظ على أعلى معايير الجودة.
+                </p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-header" data-key="skills.precision">الدقة في الأداء</div>
+                <p class="skill-card-text" data-key="skills.precisionDesc">
+                    إتقان العمل هو أساس فلسفتنا في العمل؛ لا ننهي موقعًا أو فيديوًّا دون فحص كل تفصيل بعناية، وبتوفيق من الله نسعى لتسليمه للعميل دون مشاكل. نحرص على اختبار جميع الوظائف والتأكد من خلو العمل من الأخطاء.
+                </p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-header" data-key="skills.price">سعر تنافسي</div>
+                <p class="skill-card-text" data-key="skills.priceDesc">
+                    أسعارنا للمواقع البسيطة تبدأ من 25$ دون دومين مخصص، أما للمواقع المعقدة فأسعارنا تتراوح من 150$ إلى 250$ حسب التعقيد. الفيديوهات القصيرة 2$ - 3$ والطويلة 5$ - 10$. نضمن تقديم قيمة ممتازة مقابل السعر.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <h2 class="experience-title">
+            <i class="fas fa-laptop-code"></i>
+            <span data-key="xp.title">الخبرة</span>
+        </h2>
+        <div class="experience-container">
+            <div class="experience-item">
+                <i class="fas fa-desktop experience-icon"></i>
+                <div class="experience-text" data-key="xp.frontend">الواجهة الأمامية</div>
+                <div class="progress-container">
+                    <div class="progress-circle">
+                        <span class="progress-value">90%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="experience-item">
+                <i class="fas fa-film experience-icon"></i>
+                <div class="experience-text" data-key="xp.editVideos">تعديل الفيديو</div>
+                <div class="progress-container">
+                    <div class="progress-circle" style="background: conic-gradient(var(--primary-color) 0% 70%, #4a5568 70% 100%);">
+                        <span class="progress-value">70%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="experience-item">
+                <i class="fas fa-server experience-icon"></i>
+                <div class="experience-text" data-key="xp.backend">الخلفية</div>
+                <div class="progress-container">
+                    <div class="progress-circle" style="background: conic-gradient(var(--primary-color) 0% 50%, #4a5568 50% 100%);">
+                        <span class="progress-value">50%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="experience-item">
+                <i class="fab fa-figma experience-icon"></i>
+                <div class="experience-text" data-key="xp.figma">فيجما</div>
+                <div class="progress-container">
+                    <div class="progress-circle" style="background: conic-gradient(var(--primary-color) 0% 40%, #4a5568 40% 100%);">
+                        <span class="progress-value">40%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="projects-title">
+            <i class="far fa-file-code"></i>
+            <span data-key="projects.title">المشاريع</span>
+        </h2>
+        <div class="projects-container">
+            <div class="project-card">
+                <div class="project-card-body">
+                    <div class="project-card-header" data-key="projects.bayrouti.title">موقع بيت البيروتي</div>
+                    <p class="project-card-text" data-key="projects.bayrouti.desc">
+                        بنيت هذا الموقع لعميلي الأول ليعرض كتب بيت البيروتي بشكل جميل وآلي ومنظم، مع أقسام لكل نوع مفضل. كما قمنا بإنشاء لوحة إدارة لإضافة وتحديد وحذف الكتب وقراءة رسائل العملاء. مبني بـ React و MERN stack.
+                    </p>
+                </div>
+                <div class="project-card-footer">
+                    <div class="button-group">
+                        <button class="button button-solid">
+                            <i class="fas fa-share"></i>
+                            <span data-key="projects.bayrouti.visit">زيارة الموقع</span>
+                        </button>
+                        <button class="button button-ghost">
+                            <i class="fab fa-github"></i>
+                            <span data-key="projects.bayrouti.source">رمز المصدر</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-card-body">
+                    <div class="project-card-header" data-key="projects.amb.title">موقع AMB</div>
+                    <p class="project-card-text" data-key="projects.amb.desc">
+                        بنيت هذا الموقع نظراً لنقص المواقع المناسبة لتدريس طلبة الشهادة الشرعية الأساسية في سوريا. الغرض منه تقديم ملخصات واختبارات وشرح للطلاب. تم بناؤه باستخدام HTML و CSS فقط قبل عامين.
+                    </p>
+                </div>
+                <div class="project-card-footer">
+                    <div class="button-group">
+                        <button class="button button-solid">
+                            <i class="fas fa-share"></i>
+                            <span data-key="projects.amb.visit">زيارة الموقع</span>
+                        </button>
+                        <button class="button button-ghost">
+                            <i class="fab fa-github"></i>
+                            <span data-key="projects.amb.source">رمز المصدر</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-card-body">
+                    <div class="project-card-header" data-key="projects.visual.title">موقع Visual Makers</div>
+                    <p class="project-card-text" data-key="projects.visual.desc">
+                        بنيت هذا الموقع لتوسيع نطاق تقديم العمل الحر لنفسي ولزملائي. هو مجموعة خدمات لي ولزملائي مثل برمجة المواقع وتحرير الفيديو والمزيد. يمثل نموذجاً للعمل الجماعي والتخصصي في مجال التقنية.
+                    </p>
+                </div>
+                <div class="project-card-footer">
+                    <div class="button-group">
+                        <button class="button button-solid">
+                            <i class="fas fa-share"></i>
+                            <span data-key="projects.visual.visit">زيارة الموقع</span>
+                        </button>
+                        <button class="button button-ghost">
+                            <i class="fab fa-github"></i>
+                            <span data-key="projects.visual.source">رمز المصدر</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="contact-title">
+            <i class="fas fa-share"></i>
+            <span data-key="footer.contactUs">تواصل معنا</span>
+        </h2>
+        <div class="contact-links">
+            <a href="#about" class="contact-link" data-key="nav.about">من أنا</a>
+            <a href="#experience" class="contact-link" data-key="nav.experience">الخبرة</a>
+            <a href="#skills" class="contact-link" data-key="nav.skills">المهارات</a>
+            <a href="#projects" class="contact-link" data-key="nav.projects">المشاريع</a>
+            <a href="#contact" class="contact-link" data-key="nav.contact">تواصل معنا</a>
+        </div>
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <label for="name" class="form-label" data-key="footer.name">الاسم</label>
+                <input type="text" id="name" class="form-input" placeholder="أدخل اسمك" data-key="footer.namePlaceholder">
+            </div>
+            <div class="form-group">
+                <label for="phone" class="form-label" data-key="footer.phone">رقم الهاتف</label>
+                <input type="tel" id="phone" class="form-input" placeholder="أدخل رقم هاتفك" data-key="footer.phonePlaceholder">
+            </div>
+            <div class="form-group">
+                <label for="description" class="form-label" data-key="footer.description">الوصف</label>
+                <textarea id="description" class="form-input form-textarea" placeholder="أدخل وصفاً" data-key="footer.footerPlaceholder"></textarea>
+            </div>
+            <button type="submit" class="submit-button" data-key="footer.submit">إرسال</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2023 المبرمج علاء - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        // JSON Data
+        const locales = {
+            "en": {
+                "nav": {
+                    "about": "About Me",
+                    "experience": "Experience",
+                    "skills": "Skills",
+                    "projects": "Projects",
+                    "contact": "Contact Us",
+                    "lang": "En"
+                },
+                "header": {
+                    "title": "The Alaa Programmer"
+                },
+                "about": {
+                    "title": "About Me",
+                    "description": "My name is Alaa Barakat, I am 15 years old, and I have been specializing in web design and programming for more than two years. I have created several websites such as AMB for educational purposes with a basic certificate and Alberuty for selling books in a library. I also have at least one year of experience in video creation and enhancement."
+                },
+                "xp": {
+                    "title": "Experience",
+                    "frontend": "Frontend",
+                    "editVideos": "Edit-Videos",
+                    "backend": "Backend",
+                    "figma": "Figma"
+                },
+                "skills": {
+                    "title": "Features",
+                    "speed": "Speed in work",
+                    "speedDesc": "Within two to three weeks, we will have completed the specified website, and within a day or two, we will have completed the specified video.",
+                    "precision": "Precision in performance",
+                    "precisionDesc": "Mastery of work is one of our fundamentals; we do not finish a website or video without carefully examining every detail and, with God's help, we strive to deliver it to the client without any issues.",
+                    "price": "Competitive price",
+                    "priceDesc": "Our prices for simple websites start from $25 without a custom domain, while for complex websites our prices range from $150 to $250 depending on the complexity. Short videos are $2 - $3 and long videos are $5 - $10."
+                },
+                "projects": {
+                    "title": "Project",
+                    "bayrouti": {
+                        "title": "Al-Bayrouti House Website",
+                        "desc": "Built this website for my first client as it showcases the books of Al-Bayrouti House in a beautiful, automatic, and organized way, with sections for each preferred type. We also created an admin panel to add, update, and delete books, as well as to read customer messages. Built with React and the MERN stack.",
+                        "visit": "Visit Website",
+                        "source": "Source Code"
+                    },
+                    "amb": {
+                        "title": "AMB Website",
+                        "desc": "I built this website due to the lack of suitable sites for teaching students of the Basic Sharia Certificate in Syria. Its purpose is to provide summaries and tests for the students, as well as to offer explanations for them. It was built using only HTML and CSS two years ago.",
+                        "visit": "Visit Website",
+                        "source": "Source Code"
+                    },
+                    "visual": {
+                        "title": "Visual Makers Website",
+                        "desc": "I built this website to expand the scope of providing freelance work for myself and my colleagues. It is a collection of services for me and my colleagues, such as website programming, video editing, and more.",
+                        "visit": "Visit Website",
+                        "source": "Source Code"
+                    }
+                },
+                "footer": {
+                    "contactUs": "Contact us",
+                    "name": "Name",
+                    "phone": "Phone",
+                    "description": "Description",
+                    "namePlaceholder": "Enter your name",
+                    "phonePlaceholder": "Enter your phone number",
+                    "footerPlaceholder": "Enter a description",
+                    "submit": "Submit",
+                    "successMessage": "Sent successfully"
+                }
+            },
+            "ar": {
+                "nav": {
+                    "about": "من أنا",
+                    "experience": "الخبرة",
+                    "skills": "المهارات",
+                    "projects": "المشاريع",
+                    "contact": "تواصل معنا",
+                    "lang": "ع"
+                },
+                "header": {
+                    "title": "المبرمج علاء"
+                },
+                "about": {
+                    "title": "من أنا",
+                    "description": "اسمي علاء بركات، عمري 15 سنة، ومتخصص في تصميم وبرمجة المواقع منذ أكثر من سنتين. أنشأت عدة مواقع مثل AMB لأغراض تعليمية وشركة Alberuty لبيع الكتب في مكتبة. لدي أيضاً خبرة لا تقل عن سنة في صناعة الفيديو وتحريره."
+                },
+                "xp": {
+                    "title": "الخبرة",
+                    "frontend": "الواجهة الأمامية",
+                    "editVideos": "تعديل الفيديو",
+                    "backend": "الخلفية",
+                    "figma": "فيجما"
+                },
+                "skills": {
+                    "title": "الميزات",
+                    "speed": "السرعة في العمل",
+                    "speedDesc": "خلال أسبوعين إلى ثلاثة أسابيع سنكمل الموقع المطلوب، وفي يوم أو يومين سنكمل الفيديو المطلوب.",
+                    "precision": "الدقة في الأداء",
+                    "precisionDesc": "إتقان العمل من أسسنا؛ لا ننهي موقعًا أو فيديوًّا دون فحص كل تفصيل بعناية، وبمشيئة الله نسعى لتسليمه للعميل دون مشاكل.",
+                    "price": "سعر تنافسي",
+                    "priceDesc": "أسعارنا للمواقع البسيطة تبدأ من 25$ دون دومين مخصص، أما للمواقع المعقدة فأسعارنا تتراوح من 150$ إلى 250$ حسب التعقيد. الفيديوهات القصيرة 2$ - 3$ والطويلة 5$ - 10$."
+                },
+                "projects": {
+                    "title": "المشروع",
+                    "bayrouti": {
+                        "title": "موقع بيت البيروتي",
+                        "desc": "بنيت هذا الموقع لعملي الأول ليعرض كتب بيت البيروتي بشكل جميل وآلي ومنظم، مع أقسام لكل نوع مفضل. كما قمنا بإنشاء لوحة إدارة لإضافة وتحديث وحذف الكتب وقراءة رسائل العملاء. مبني بـ React و MERN stack.",
+                        "visit": "زيارة الموقع",
+                        "source": "رمز المصدر"
+                    },
+                    "amb": {
+                        "title": "موقع AMB",
+                        "desc": "بنيت هذا الموقع نظراً لنقص المواقع المناسبة لتدريس طلبة الشهادة الشرعية الأساسية في سوريا. الغرض منه تقديم ملخصات واختبارات وشرح للطلاب. تم بناؤه باستخدام HTML و CSS فقط قبل عامين.",
+                        "visit": "زيارة الموقع",
+                        "source": "رمز المصدر"
+                    },
+                    "visual": {
+                        "title": "موقع Visual Makers",
+                        "desc": "بنيت هذا الموقع لتوسيع نطاق تقديم العمل الحر لنفسي ولزملائي. هو مجموعة خدمات لي ولزملائي مثل برمجة المواقع وتحرير الفيديو والمزيد.",
+                        "visit": "زيارة الموقع",
+                        "source": "رمز المصدر"
+                    }
+                },
+                "footer": {
+                    "contactUs": "تواصل معنا",
+                    "name": "الاسم",
+                    "phone": "رقم الهاتف",
+                    "description": "الوصف",
+                    "namePlaceholder": "أدخل اسمك",
+                    "phonePlaceholder": "أدخل رقم هاتفك",
+                    "footerPlaceholder": "أدخل وصفاً",
+                    "submit": "إرسال",
+                    "successMessage": "تم الإرسال بنجاح"
+                }
+            }
+        };
+
+        // Language Management
+        let currentLang = 'ar';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            updateTextContent();
+            updateDirection();
+        }
+        
+        function updateTextContent() {
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(element => {
+                const keys = element.getAttribute('data-key').split('.');
+                let value = locales[currentLang];
+                
+                for (const key of keys) {
+                    if (value && value[key]) {
+                        value = value[key];
+                    } else {
+                        value = null;
+                        break;
+                    }
+                }
+                
+                if (value) {
+                    element.textContent = value;
+                }
+            });
+        }
+        
+        function updateDirection() {
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+        }
+        
+        // Form Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const description = document.getElementById('description').value;
+            
+            if (name && phone && description) {
+                alert(locales[currentLang].footer.successMessage);
+                document.getElementById('contactForm').reset();
+            } else {
+                alert('Please fill all fields');
+            }
+        }
+        
+        // Event Listeners
+        document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+        document.getElementById('contactForm').addEventListener('submit', handleFormSubmit);
+        
+        // Initialize
+        updateTextContent();
+        updateDirection();
+    </script>
+</body>
+</html>
